@@ -1,143 +1,391 @@
 
 
+
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="ar" dir="rtl">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>MADAR STORE | Beauty & Care</title>
-
+<title>MADAR STORE UK | Beauty & Luxury</title>
+<meta name="description" content="MADAR STORE UK - متجر الجمال والعناية الفاخرة">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
+:root{
+ --pink:#d99a9c;
+ --rose:#b8757b;
+ --cream:#fffaf5;
+ --gold:#bd9a65;
+ --dark:#392d30;
+ --muted:#897b7b;
+}
 *{box-sizing:border-box}
-
-body{margin:0;font-family:Arial,sans-serif;background:#fbf8f5;color:#202b34}
-
-header{padding:22px 6%;background:white;display:flex;justify-content:space-between;align-items:center}
-
-.logo{font-size:25px;font-weight:bold;letter-spacing:2px}
-
-.logo span{color:#d98e91}
-
-nav a{margin:0 10px;color:#202b34;text-decoration:none}
-
-.hero{padding:75px 8%;background:#f4e4e2;text-align:center}
-
-.hero h1{font-size:45px}
-
-.hero p{color:#666}
-
-button{background:#202b34;color:white;border:0;padding:13px 22px;border-radius:25px;cursor:pointer}
-
-section{padding:45px 7%}
-
-h2{text-align:center}
-
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-
-.product{background:white;padding:15px;border-radius:10px;text-align:center}
-
-.product img{width:100%;height:210px;object-fit:cover;border-radius:8px}
-
-.price{font-weight:bold;color:#a45e65}
-
-footer{text-align:center;padding:30px;background:#202b34;color:white}
-
-@media(max-width:650px){.products{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}nav{display:none}}
-
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--cream);color:var(--dark);
+ font-family:'Cairo',Arial,sans-serif;
+}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{
+ background:var(--dark);color:white;text-align:center;
+ padding:9px;font-size:12px;letter-spacing:1px
+}
+header{
+ position:sticky;top:0;z-index:10;background:#fffdfb;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 6%;box-shadow:0 2px 15px #00000008;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--rose)}
+nav{display:flex;gap:25px;font-size:13px}
+nav a:hover{color:var(--rose)}
+.cart-btn{
+ border:1px solid var(--pink);background:white;color:var(--dark);
+ border-radius:30px;padding:10px 17px;font-size:13px
+}
+.hero{
+ min-height:440px;padding:75px 8%;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+ background:linear-gradient(120deg,#f7e6e1,#f3d9d4,#f9eee5);
+ position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{
+ content:'✿';position:absolute;color:#ffffff55;font-size:130px
+}
+.hero:before{top:10px;right:5%}
+.hero:after{bottom:0;left:5%}
+.hero-content{max-width:650px;position:relative;z-index:1}
+.eyebrow{color:var(--rose);letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(35px,6vw,60px);line-height:1.4;margin:15px 0}
+.hero p{color:#756567;line-height:2;font-size:15px}
+.primary{
+ background:var(--dark);color:white;border:0;
+ padding:14px 32px;border-radius:30px;margin-top:18px;
+ transition:.2s
+}
+.primary:hover{background:var(--rose);transform:translateY(-2px)}
+.intro{text-align:center;padding:45px 15px 15px}
+.intro h2{font-size:27px;margin-bottom:5px}
+.intro p{color:var(--muted);font-size:13px}
+.categories{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;padding:25px 6% 45px
+}
+.category{
+ border-radius:16px;overflow:hidden;position:relative;
+ min-height:220px;background:#eadbd7
+}
+.category img{width:100%;height:230px;object-fit:cover;display:block;transition:.4s}
+.category:hover img{transform:scale(1.05)}
+.category-label{
+ position:absolute;bottom:0;right:0;left:0;padding:25px 10px 15px;
+ text-align:center;color:white;
+ background:linear-gradient(transparent,#241719b8)
+}
+.category-label h3{margin:0;font-size:19px}
+.category-label span{font-size:11px}
+.products-section{padding:35px 6% 70px}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{font-size:27px;margin:0}
+.section-title p{color:var(--muted);font-size:13px}
+.filters{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:10px;
+ margin-bottom:30px
+}
+.filter{
+ border:1px solid #e8d5d2;background:white;color:var(--dark);
+ padding:9px 18px;border-radius:25px;font-size:12px
+}
+.filter.active,.filter:hover{background:var(--dark);color:white}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.product{
+ background:white;border-radius:14px;overflow:hidden;
+ box-shadow:0 5px 25px #513c3c0b;transition:.25s
+}
+.product:hover{transform:translateY(-5px)}
+.product img{width:100%;height:230px;object-fit:cover;display:block}
+.product-info{padding:15px;text-align:center}
+.product-info h3{font-size:15px;margin:5px 0}
+.product-info p{font-size:11px;color:var(--muted);min-height:35px}
+.price{font-weight:800;color:var(--rose);font-size:17px}
+.add-btn{
+ width:100%;border:0;background:var(--dark);color:white;
+ border-radius:25px;padding:11px;margin-top:8px
+}
+.add-btn:hover{background:var(--rose)}
+.badge{
+ display:inline-block;background:#f8e9e6;color:#9e646a;
+ padding:4px 10px;border-radius:20px;font-size:10px
+}
+.benefits{
+ background:#f4e7e1;padding:35px 6%;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ text-align:center;gap:15px
+}
+.benefits strong{display:block;font-size:14px}
+.benefits span{font-size:11px;color:var(--muted)}
+footer{
+ background:var(--dark);color:white;text-align:center;padding:40px 15px
+}
+footer .logo{margin-bottom:10px}
+footer p{font-size:12px;color:#e3cfd0}
+.overlay{
+ position:fixed;inset:0;background:#0008;z-index:30;
+ display:none
+}
+.overlay.show{display:block}
+.drawer{
+ position:fixed;z-index:31;top:0;bottom:0;left:0;
+ width:min(420px,90%);background:white;padding:22px;
+ overflow:auto;transform:translateX(-110%);transition:.3s
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.close{
+ border:0;background:#f6e9e6;border-radius:50%;
+ width:35px;height:35px;font-size:18px
+}
+.cart-item{
+ display:flex;gap:12px;align-items:center;
+ padding:15px 0;border-bottom:1px solid #eee
+}
+.cart-item img{width:65px;height:70px;object-fit:cover;border-radius:8px}
+.cart-item h4{margin:0;font-size:13px}
+.cart-item small{color:var(--rose)}
+.quantity{display:flex;gap:12px;align-items:center;margin-top:8px}
+.quantity button{
+ width:25px;height:25px;border:0;background:#f6e9e6;border-radius:50%
+}
+.remove{border:0;background:none;color:#b66;font-size:11px}
+.total{
+ display:flex;justify-content:space-between;
+ border-top:1px solid #eee;padding:18px 0;font-weight:bold
+}
+.checkout{
+ width:100%;background:var(--rose);color:white;border:0;
+ padding:14px;border-radius:25px;font-size:14px
+}
+.empty{text-align:center;padding:45px 10px;color:var(--muted)}
+@media(max-width:700px){
+ header{padding:13px 4%}
+ .logo{font-size:19px}
+ nav{display:none}
+ .hero{min-height:370px;padding:55px 6%}
+ .categories{gap:9px;padding:20px 4%}
+ .category img{height:160px}
+ .category{min-height:160px}
+ .category-label h3{font-size:13px}
+ .category-label span{font-size:9px}
+ .products-section{padding:30px 4%}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product img{height:165px}
+ .product-info{padding:10px}
+ .product-info h3{font-size:12px}
+ .benefits{padding:25px 3%;gap:8px}
+ .benefits strong{font-size:11px}
+ .benefits span{font-size:9px}
+}
 </style>
-
 </head>
-
 <body>
 
+<div class="topbar">✦ WELCOME TO MADAR STORE UK ✦ BEAUTY • LUXURY • CARE</div>
+
 <header>
-
-<div class="logo">MADAR<span>.</span>STORE</div>
-
-<nav>
-
-<a href="#makeup">Makeup</a>
-
-<a href="#women">Women</a>
-
-<a href="#men">Men</a>
-
-</nav>
-
+ <a class="logo" href="#">MADAR<span>.</span>STORE</a>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#categories">الأقسام</a>
+  <a href="#products">المنتجات</a>
+  <a href="#footer">تواصل معنا</a>
+ </nav>
+ <button class="cart-btn" onclick="openCart()">🛍️ السلة (<span id="cart-count">0</span>)</button>
 </header>
 
-<div class="hero">
-
-<h1>Beauty & Care for Everyone</h1>
-
-<p>Discover makeup, skincare and personal care essentials.</p>
-
-<button onclick="document.getElementById('makeup').scrollIntoView()">Shop Now</button>
-
-</div>
-
-<section id="makeup">
-
-<h2>Our Products</h2>
-
-<div class="products">
-
-<div class="product">
-
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup">
-
-<h3>Makeup Collection</h3>
-
-<p class="price">£18.00</p>
-
-<button onclick="alert('Coming soon!')">View Product</button>
-
-</div>
-
-<div class="product" id="women">
-
-<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Skincare">
-
-<h3>Women's Skincare</h3>
-
-<p class="price">£12.50</p>
-
-<button onclick="alert('Coming soon!')">View Product</button>
-
-</div>
-
-<div class="product" id="men">
-
-<img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600" alt="Men grooming">
-
-<h3>Men's Grooming</h3>
-
-<p class="price">£16.00</p>
-
-<button onclick="alert('Coming soon!')">View Product</button>
-
-</div>
-
-</div>
-
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">MADAR STORE • UK</div>
+  <h1>جمالك يستحق<br>لمسة من الفخامة</h1>
+  <p>اكتشفي عالم الجمال والعناية، اختيارات أنيقة لتدللي نفسك كل يوم.</p>
+  <button class="primary" onclick="document.getElementById('products').scrollIntoView()">تسوقي الآن ✦</button>
+ </div>
 </section>
 
-<footer>
+<div class="intro" id="categories">
+ <h2>اكتشفي عالمنا</h2>
+ <p>ثلاثة أقسام، وعناية بكل تفاصيل جمالك</p>
+</div>
 
-<h2>MADAR STORE</h2>
+<div class="categories">
+ <a href="#products" onclick="setFilter('makeup')" class="category">
+  <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700" alt="Makeup">
+  <div class="category-label"><h3>قسم المكياج</h3><span>MAKEUP COLLECTION</span></div>
+ </a>
+ <a href="#products" onclick="setFilter('skincare')" class="category">
+  <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Skincare">
+  <div class="category-label"><h3>العناية بالبشرة</h3><span>SKINCARE</span></div>
+ </a>
+ <a href="#products" onclick="setFilter('personal')" class="category">
+  <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700" alt="Personal care">
+  <div class="category-label"><h3>العناية الشخصية</h3><span>PERSONAL CARE</span></div>
+ </a>
+</div>
 
-<p>Beauty • Makeup • Personal Care</p>
+<section class="products-section" id="products">
+ <div class="section-title">
+  <h2>تسوقي منتجاتنا</h2>
+  <p>اختيارات مميزة لجمالك وأناقتك</p>
+ </div>
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('all',this)">الكل</button>
+  <button class="filter" onclick="setFilter('makeup',this)">المكياج</button>
+  <button class="filter" onclick="setFilter('skincare',this)">العناية بالبشرة</button>
+  <button class="filter" onclick="setFilter('personal',this)">العناية الشخصية</button>
+ </div>
+ <div class="products" id="product-list"></div>
+</section>
 
-<p>United Kingdom</p>
+<div class="benefits">
+ <div>✧<strong>اختيارات أنيقة</strong><span>منتجات مختارة بعناية</span></div>
+ <div>♡<strong>جمالك أولويتنا</strong><span>اهتمام بكل التفاصيل</span></div>
+ <div>✦<strong>تسوق سهل</strong><span>تصفحي منتجاتنا بسهولة</span></div>
+</div>
 
+<footer id="footer">
+ <div class="logo">MADAR<span style="color:#e2a5a8">.</span>STORE</div>
+ <p>Beauty • Makeup • Skincare • Personal Care</p>
+ <p>United Kingdom 🇬🇧</p>
+ <small>© 2026 MADAR STORE UK. All rights reserved.</small>
 </footer>
 
-</body>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-head">
+  <h2>سلة مشترياتك 🛍️</h2>
+  <button class="close" onclick="closeCart()">×</button>
+ </div>
+ <div id="cart-items"></div>
+ <div class="total"><span>الإجمالي</span><span id="total">£0.00</span></div>
+ <button class="checkout" onclick="checkout()">متابعة الطلب</button>
+ <p style="font-size:11px;color:#999;text-align:center">الدفع وتأكيد الطلب سيتم إعدادهما بعد ربط وسيلة الطلب.</p>
+</aside>
 
+<script>
+// ======================================
+// أضيفي منتجاتك هنا وعدلي الأسعار والصور
+// ======================================
+const products = [
+ {id:1,name:"مجموعة المكياج",category:"makeup",price:18,image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600",desc:"اختيارات مكياج لإطلالة جميلة"},
+ {id:2,name:"أحمر الشفاه",category:"makeup",price:9.5,image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600",desc:"لمسة أنيقة لإطلالتك"},
+ {id:3,name:"مستحضرات الجمال",category:"makeup",price:14,image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600",desc:"جمالك في كل التفاصيل"},
+ {id:4,name:"مجموعة العناية بالبشرة",category:"skincare",price:22,image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",desc:"روتين عناية لبشرتك"},
+ {id:5,name:"سيروم البشرة",category:"skincare",price:15,image:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600",desc:"خطوة إضافية في روتينك"},
+ {id:6,name:"كريم الترطيب",category:"skincare",price:12.5,image:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600",desc:"ترطيب وعناية يومية"},
+ {id:7,name:"مجموعة العناية الشخصية",category:"personal",price:16,image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600",desc:"اهتمام يومي بتفاصيلك"},
+ {id:8,name:"مجموعة الاستحمام",category:"personal",price:13,image:"https://images.unsplash.com/photo-1600428853876-fb5a850b444f?w=600",desc:"لحظات عناية واسترخاء"},
+ {id:9,name:"مجموعة العطور",category:"personal",price:25,image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",desc:"لمسة عطرية مميزة"}
+];
+
+let cart=[];
+let currentFilter="all";
+
+function renderProducts(){
+ const list=document.getElementById("product-list");
+ const filtered=products.filter(p=>currentFilter==="all"||p.category===currentFilter);
+ list.innerHTML=filtered.map(p=>`
+ <article class="product">
+  <img src="${p.image}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <span class="badge">${categoryName(p.category)}</span>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="price">£${p.price.toFixed(2)}</div>
+   <button class="add-btn" onclick="addToCart(${p.id})">أضيفي إلى السلة +</button>
+  </div>
+ </article>`).join("");
+}
+function categoryName(c){
+ return c==="makeup"?"المكياج":c==="skincare"?"العناية بالبشرة":"العناية الشخصية";
+}
+function setFilter(filter,btn){
+ currentFilter=filter;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else{
+  document.querySelectorAll(".filter").forEach(b=>{
+   if((filter==="all"&&b.textContent==="الكل")||
+   (filter==="makeup"&&b.textContent==="المكياج")||
+   (filter==="skincare"&&b.textContent==="العناية بالبشرة")||
+   (filter==="personal"&&b.textContent==="العناية الشخصية"))b.classList.add("active");
+  });
+ }
+ renderProducts();
+}
+function addToCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({id,qty:1});
+ updateCart();
+}
+function updateCart(){
+ const count=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cart-count").textContent=count;
+ const items=document.getElementById("cart-items");
+ if(!cart.length){
+  items.innerHTML='<div class="empty">سلتك فارغة حالياً ♡<br>ابدئي باختيار منتجاتك</div>';
+ }else{
+  items.innerHTML=cart.map(x=>{
+   const p=products.find(y=>y.id===x.id);
+   return `<div class="cart-item">
+    <img src="${p.image}" alt="">
+    <div style="flex:1">
+     <h4>${p.name}</h4>
+     <small>£${(p.price*x.qty).toFixed(2)}</small>
+     <div class="quantity">
+      <button onclick="changeQty(${p.id},1)">+</button>
+      ${x.qty}
+      <button onclick="changeQty(${p.id},-1)">−</button>
+      <button class="remove" onclick="removeItem(${p.id})">حذف</button>
+     </div>
+    </div>
+   </div>`;
+  }).join("");
+ }
+ const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById("total").textContent="£"+total.toFixed(2);
+}
+function changeQty(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)removeItem(id);
+ else updateCart();
+}
+function removeItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function openCart(){
+ document.getElementById("drawer").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("drawer").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+}
+function checkout(){
+ if(!cart.length){
+  alert("سلة المشتريات فارغة!");
+  return;
+ }
+ alert("شكراً لاختيارك MADAR STORE! نظام تأكيد الطلب والدفع سيتم تفعيله بعد إضافة وسيلة التواصل والدفع.");
+}
+renderProducts();
+updateCart();
+</script>
+</body>
 </html>
